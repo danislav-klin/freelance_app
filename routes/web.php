@@ -13,3 +13,5 @@ Route::view('/guide', 'pages.guide')->name('guide');
 Route::view('/login', 'auth.login')->name('login');
 
 Route::view('/register', 'auth.register')->name('register');
+
+Route::view('/catalog', 'pages.catalog')->name('catalog');
