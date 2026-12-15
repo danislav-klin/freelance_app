@@ -15,10 +15,7 @@
             <nav aria-label="Навигационная цепочка" class="mb-8 text-sm">
                 <ol class="flex items-center gap-2">
                     <li>
-                        <a
-                            href="{{ route('home') }}"
-                            class="text-stone-500 transition hover:text-orange-700"
-                        >
+                        <a href="{{ route('home') }}" class="text-stone-500 transition hover:text-orange-700">
                             Главная
                         </a>
                     </li>
@@ -31,7 +28,8 @@
                 </ol>
             </nav>
 
-            <div class="grid overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-xl shadow-orange-900/5 lg:grid-cols-[0.85fr_1.15fr]">
+            <div
+                class="grid overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-xl shadow-orange-900/5 lg:grid-cols-[0.85fr_1.15fr]">
 
                 {{-- Левая декоративная панель --}}
                 <aside class="relative hidden overflow-hidden bg-orange-600 p-10 text-white lg:block">
@@ -77,7 +75,8 @@
                     <div class="mx-auto max-w-xl">
 
                         <div>
-                            <span class="inline-flex rounded-full bg-orange-100 px-4 py-2 text-xs font-bold uppercase tracking-widest text-orange-700">
+                            <span
+                                class="inline-flex rounded-full bg-orange-100 px-4 py-2 text-xs font-bold uppercase tracking-widest text-orange-700">
                                 Создание аккаунта
                             </span>
 
@@ -92,7 +91,22 @@
                         </div>
 
                         {{-- Статичная форма: пока не отправляет данные --}}
-                        <form class="mt-8 space-y-5">
+                        <form method="POST" action="{{ route('register.store') }}" class="mt-8 space-y-5">
+                            @csrf
+
+                            @if ($errors->any())
+                                <div class="rounded-2xl border border-red-200 bg-red-50 p-4">
+                                    <p class="text-sm font-semibold text-red-800">
+                                        Проверьте заполнение формы
+                                    </p>
+
+                                    <ul class="mt-2 space-y-1 text-sm text-red-700">
+                                        @foreach ($errors->all() as $error)
+                                            <li>• {{ $error }}</li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
 
                             {{-- Имя --}}
                             <div>
@@ -100,15 +114,9 @@
                                     Имя <span class="text-orange-600">*</span>
                                 </label>
 
-                                <input
-                                    id="name"
-                                    name="name"
-                                    type="text"
-                                    autocomplete="given-name"
-                                    placeholder="Например, Анна"
-                                    required
-                                    class="w-full rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-800 outline-none transition placeholder:text-stone-400 focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
-                                >
+                                <input id="name" name="name" type="text" value="{{ old('name') }}"
+                                    autocomplete="given-name" placeholder="Например, Анна" required
+                                    class="w-full rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-800 outline-none transition placeholder:text-stone-400 focus:border-orange-400 focus:ring-4 focus:ring-orange-100">
                             </div>
 
                             {{-- Электронная почта --}}
@@ -117,15 +125,9 @@
                                     Электронная почта <span class="text-orange-600">*</span>
                                 </label>
 
-                                <input
-                                    id="email"
-                                    name="email"
-                                    type="email"
-                                    autocomplete="email"
-                                    placeholder="name@example.com"
-                                    required
-                                    class="w-full rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-800 outline-none transition placeholder:text-stone-400 focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
-                                >
+                                <input id="email" name="email" type="email" value="{{ old('email') }}"
+                                    autocomplete="email" placeholder="name@example.com" required
+                                    class="w-full rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-800 outline-none transition placeholder:text-stone-400 focus:border-orange-400 focus:ring-4 focus:ring-orange-100">
                             </div>
 
                             {{-- Логин --}}
@@ -134,15 +136,9 @@
                                     Логин <span class="text-orange-600">*</span>
                                 </label>
 
-                                <input
-                                    id="username"
-                                    name="username"
-                                    type="text"
-                                    autocomplete="username"
-                                    placeholder="Придумайте логин"
-                                    required
-                                    class="w-full rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-800 outline-none transition placeholder:text-stone-400 focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
-                                >
+                                <input id="username" name="username" type="text" value="{{ old('username') }}"
+                                    autocomplete="username" placeholder="Придумайте логин" required
+                                    class="w-full rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-800 outline-none transition placeholder:text-stone-400 focus:border-orange-400 focus:ring-4 focus:ring-orange-100">
 
                                 <p class="mt-2 text-xs leading-5 text-stone-500">
                                     Логин будет использоваться для входа в аккаунт.
@@ -156,14 +152,9 @@
                                         Дата рождения <span class="text-orange-600">*</span>
                                     </label>
 
-                                    <input
-                                        id="birth_date"
-                                        name="birth_date"
-                                        type="date"
-                                        autocomplete="bday"
-                                        required
-                                        class="w-full rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-700 outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
-                                    >
+                                    <input id="birth_date" name="birth_date" type="date" value="{{ old('birth_date') }}"
+                                        autocomplete="bday" required
+                                        class="w-full rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-700 outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100">
                                 </div>
 
                                 <div>
@@ -171,23 +162,20 @@
                                         Класс
                                     </label>
 
-                                    <select
-                                        id="school_class"
-                                        name="school_class"
-                                        class="w-full rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-700 outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
-                                    >
+                                    <select id="school_class" name="school_class"
+                                        class="w-full rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-700 outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100">
                                         <option value="">Выберите класс</option>
-                                        <option value="1">1 класс</option>
-                                        <option value="2">2 класс</option>
-                                        <option value="3">3 класс</option>
-                                        <option value="4">4 класс</option>
-                                        <option value="5">5 класс</option>
-                                        <option value="6">6 класс</option>
-                                        <option value="7">7 класс</option>
-                                        <option value="8">8 класс</option>
-                                        <option value="9">9 класс</option>
-                                        <option value="10">10 класс</option>
-                                        <option value="11">11 класс</option>
+                                        <option value="1" @selected(old('school_class') === '1')>1 класс</option>
+                                        <option value="2" @selected(old('school_class') === '2')>2 класс</option>
+                                        <option value="3" @selected(old('school_class') === '3')>3 класс</option>
+                                        <option value="4" @selected(old('school_class') === '4')>4 класс</option>
+                                        <option value="5" @selected(old('school_class') === '5')>5 класс</option>
+                                        <option value="6" @selected(old('school_class') === '6')>6 класс</option>
+                                        <option value="7" @selected(old('school_class') === '7')>7 класс</option>
+                                        <option value="8" @selected(old('school_class') === '8')>8 класс</option>
+                                        <option value="9" @selected(old('school_class') === '9')>9 класс</option>
+                                        <option value="10" @selected(old('school_class') === '10')>10 класс</option>
+                                        <option value="11" @selected(old('school_class') === '11')>11 класс</option>
                                         <option value="other">Не учусь в школе</option>
                                     </select>
                                 </div>
@@ -199,59 +187,39 @@
                                     Пароль <span class="text-orange-600">*</span>
                                 </label>
 
-                                <input
-                                    id="password"
-                                    name="password"
-                                    type="password"
-                                    autocomplete="new-password"
-                                    placeholder="Не менее 8 символов"
-                                    minlength="8"
-                                    required
-                                    class="w-full rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-800 outline-none transition placeholder:text-stone-400 focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
-                                >
+                                <input id="password" name="password" type="password" autocomplete="new-password"
+                                    placeholder="Не менее 8 символов" minlength="8" required
+                                    class="w-full rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-800 outline-none transition placeholder:text-stone-400 focus:border-orange-400 focus:ring-4 focus:ring-orange-100">
                             </div>
 
                             {{-- Подтверждение пароля --}}
                             <div>
-                                <label for="password_confirmation" class="mb-2 block text-sm font-semibold text-stone-800">
+                                <label for="password_confirmation"
+                                    class="mb-2 block text-sm font-semibold text-stone-800">
                                     Повторите пароль <span class="text-orange-600">*</span>
                                 </label>
 
-                                <input
-                                    id="password_confirmation"
-                                    name="password_confirmation"
-                                    type="password"
-                                    autocomplete="new-password"
-                                    placeholder="Введите пароль ещё раз"
-                                    minlength="8"
+                                <input id="password_confirmation" name="password_confirmation" type="password"
+                                    autocomplete="new-password" placeholder="Введите пароль ещё раз" minlength="8"
                                     required
-                                    class="w-full rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-800 outline-none transition placeholder:text-stone-400 focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
-                                >
+                                    class="w-full rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-800 outline-none transition placeholder:text-stone-400 focus:border-orange-400 focus:ring-4 focus:ring-orange-100">
                             </div>
 
                             {{-- Согласие с документами --}}
                             <div class="rounded-2xl bg-orange-50 p-4">
                                 <label class="flex cursor-pointer items-start gap-3 text-sm leading-6 text-stone-600">
-                                    <input
-                                        type="checkbox"
-                                        name="legal_consent"
-                                        required
-                                        class="mt-1 h-4 w-4 shrink-0 rounded border-stone-300 accent-orange-600"
-                                    >
+                                    <input type="checkbox" name="legal_consent" @checked(old('legal_consent')) required
+                                        class="mt-1 h-4 w-4 shrink-0 rounded border-stone-300 accent-orange-600">
 
                                     <span>
                                         Я ознакомился(-ась) с
-                                        <a
-                                            href="#offer"
-                                            class="font-semibold text-orange-700 underline decoration-orange-300 underline-offset-4"
-                                        >
+                                        <a href="#offer"
+                                            class="font-semibold text-orange-700 underline decoration-orange-300 underline-offset-4">
                                             публичной офертой
                                         </a>
                                         и
-                                        <a
-                                            href="#personal-data"
-                                            class="font-semibold text-orange-700 underline decoration-orange-300 underline-offset-4"
-                                        >
+                                        <a href="#personal-data"
+                                            class="font-semibold text-orange-700 underline decoration-orange-300 underline-offset-4">
                                             условиями обработки персональных данных
                                         </a>.
                                         <span class="text-orange-600">*</span>
@@ -260,24 +228,19 @@
                             </div>
 
                             {{-- Кнопка пока отключена, так как нет backend-маршрута --}}
-                            <button
-                                type="button"
-                                disabled
-                                class="w-full cursor-not-allowed rounded-xl bg-orange-600 px-5 py-3.5 text-sm font-semibold text-white opacity-60"
-                            >
+                            <button type="submit"
+                                class="w-full rounded-xl bg-orange-600 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-orange-700">
                                 Создать аккаунт
                             </button>
 
-                            
+
                         </form>
 
                         <div class="mt-7 border-t border-stone-100 pt-6 text-center">
                             <p class="text-sm text-stone-600">
                                 Уже есть аккаунт?
-                                <a
-                                    href="#login"
-                                    class="font-semibold text-orange-700 transition hover:text-orange-800"
-                                >
+                                <a href="{{ route('login') }}"
+                                    class="font-semibold text-orange-700 transition hover:text-orange-800">
                                     Войти
                                 </a>
                             </p>

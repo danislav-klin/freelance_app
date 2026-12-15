@@ -14,10 +14,7 @@
             <nav aria-label="Навигационная цепочка" class="mb-8 text-sm">
                 <ol class="flex items-center gap-2">
                     <li>
-                        <a
-                            href="{{ route('home') }}"
-                            class="text-stone-500 transition hover:text-orange-700"
-                        >
+                        <a href="{{ route('home') }}" class="text-stone-500 transition hover:text-orange-700">
                             Главная
                         </a>
                     </li>
@@ -30,7 +27,8 @@
                 </ol>
             </nav>
 
-            <div class="grid overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-xl shadow-orange-900/5 lg:grid-cols-[0.85fr_1.15fr]">
+            <div
+                class="grid overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-xl shadow-orange-900/5 lg:grid-cols-[0.85fr_1.15fr]">
 
                 {{-- Декоративная панель --}}
                 <aside class="relative hidden overflow-hidden bg-orange-600 p-10 text-white lg:block">
@@ -70,7 +68,8 @@
                 <section class="p-6 sm:p-10">
                     <div class="mx-auto max-w-md">
 
-                        <span class="inline-flex rounded-full bg-orange-100 px-4 py-2 text-xs font-bold uppercase tracking-widest text-orange-700">
+                        <span
+                            class="inline-flex rounded-full bg-orange-100 px-4 py-2 text-xs font-bold uppercase tracking-widest text-orange-700">
                             Вход в аккаунт
                         </span>
 
@@ -83,22 +82,23 @@
                         </p>
 
                         {{-- Форма пока демонстрационная: серверный маршрут авторизации ещё не подключён --}}
-                        <form class="mt-8 space-y-5">
+                        <form method="POST" action="{{ route('login.store') }}" class="mt-8 space-y-5">
+                            @csrf
+
+                            @error('login')
+                                <div class="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
+                                    {{ $message }}
+                                </div>
+                            @enderror
 
                             <div>
                                 <label for="login" class="mb-2 block text-sm font-semibold text-stone-800">
                                     Почта или логин
                                 </label>
 
-                                <input
-                                    id="login"
-                                    name="login"
-                                    type="text"
-                                    autocomplete="username"
-                                    placeholder="name@example.com или ваш логин"
-                                    required
-                                    class="w-full rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-800 outline-none transition placeholder:text-stone-400 focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
-                                >
+                                <input id="login" name="login" type="text" value="{{ old('login') }}"
+                                    autocomplete="username" placeholder="name@example.com или ваш логин" required
+                                    class="w-full rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-800 outline-none transition placeholder:text-stone-400 focus:border-orange-400 focus:ring-4 focus:ring-orange-100">
                             </div>
 
                             <div>
@@ -107,54 +107,36 @@
                                         Пароль
                                     </label>
 
-                                    <a
-                                        href="#forgot-password"
-                                        class="text-xs font-semibold text-orange-700 transition hover:text-orange-800"
-                                    >
+                                    <a href="#forgot-password"
+                                        class="text-xs font-semibold text-orange-700 transition hover:text-orange-800">
                                         Забыли пароль?
                                     </a>
                                 </div>
 
-                                <input
-                                    id="password"
-                                    name="password"
-                                    type="password"
-                                    autocomplete="current-password"
-                                    placeholder="Введите пароль"
-                                    required
-                                    class="w-full rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-800 outline-none transition placeholder:text-stone-400 focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
-                                >
+                                <input id="password" name="password" type="password" autocomplete="current-password"
+                                    placeholder="Введите пароль" required
+                                    class="w-full rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-800 outline-none transition placeholder:text-stone-400 focus:border-orange-400 focus:ring-4 focus:ring-orange-100">
                             </div>
 
                             <label class="flex cursor-pointer items-center gap-3 text-sm text-stone-600">
-                                <input
-                                    type="checkbox"
-                                    name="remember"
-                                    class="h-4 w-4 rounded border-stone-300 accent-orange-600"
-                                >
+                                <input type="checkbox" name="remember" value="1" @checked(old('remember'))
+                                    class="h-4 w-4 rounded border-stone-300 accent-orange-600">
                                 Запомнить меня
                             </label>
 
-                            <button
-                                type="button"
-                                disabled
-                                class="w-full cursor-not-allowed rounded-xl bg-orange-600 px-5 py-3.5 text-sm font-semibold text-white opacity-60"
-                            >
+                            <button type="submit"
+                                class="w-full rounded-xl bg-orange-600 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-orange-700">
                                 Войти
                             </button>
 
-                            <p class="text-center text-xs leading-5 text-stone-500">
-                                Форма пока демонстрационная и не выполняет вход.
-                            </p>
+                            
                         </form>
 
                         <div class="mt-7 border-t border-stone-100 pt-6 text-center">
                             <p class="text-sm text-stone-600">
                                 Ещё нет аккаунта?
-                                <a
-                                    href="{{ route('register') }}"
-                                    class="font-semibold text-orange-700 transition hover:text-orange-800"
-                                >
+                                <a href="{{ route('register') }}"
+                                    class="font-semibold text-orange-700 transition hover:text-orange-800">
                                     Зарегистрироваться
                                 </a>
                             </p>

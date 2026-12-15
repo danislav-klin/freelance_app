@@ -1,21 +1,36 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'pages.home')->name('home');
 
 Route::view('/tutors', 'pages.tutors')->name('tutors');
-
 Route::view('/subjects', 'pages.subjects')->name('subjects');
-
 Route::view('/guide', 'pages.guide')->name('guide');
-
-Route::view('/login', 'auth.login')->name('login');
-
-Route::view('/register', 'auth.register')->name('register');
-
 Route::view('/catalog', 'pages.catalog')->name('catalog');
 
-Route::view('/student', 'students.dashboard')->name('student');
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])
+        ->name('login');
 
-Route::view('/tutor', 'tutors.dashboard')->name('tutor');
+    Route::post('/login', [AuthController::class, 'login'])
+        ->name('login.store');
+
+    Route::get('/register', [AuthController::class, 'showRegister'])
+        ->name('register');
+
+    Route::post('/register', [AuthController::class, 'register'])
+        ->name('register.store');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('/student', [AuthController::class, 'studentDashboard'])
+        ->name('student');
+
+    Route::get('/tutor', [AuthController::class, 'tutorDashboard'])
+        ->name('tutor');
+
+    Route::post('/logout', [AuthController::class, 'logout'])
+        ->name('logout');
+});
