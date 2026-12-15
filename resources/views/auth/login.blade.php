@@ -11,21 +11,7 @@
     <main class="min-h-screen bg-orange-50 px-5 py-12 sm:py-16">
         <div class="mx-auto max-w-5xl">
 
-            <nav aria-label="Навигационная цепочка" class="mb-8 text-sm">
-                <ol class="flex items-center gap-2">
-                    <li>
-                        <a href="{{ route('home') }}" class="text-stone-500 transition hover:text-orange-700">
-                            Главная
-                        </a>
-                    </li>
-
-                    <li class="text-stone-400" aria-hidden="true">/</li>
-
-                    <li class="font-medium text-orange-700" aria-current="page">
-                        Войти
-                    </li>
-                </ol>
-            </nav>
+            <x-breadcrumbs current="Войти" class="mb-8" />
 
             <div
                 class="grid overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-xl shadow-orange-900/5 lg:grid-cols-[0.85fr_1.15fr]">

@@ -109,24 +109,8 @@
         {{-- Верхняя полоса кабинета --}}
         <section class="border-b border-orange-100 bg-orange-50">
             <div class="mx-auto max-w-7xl px-5 py-8 lg:px-8">
-                <nav aria-label="Навигационная цепочка" class="text-sm">
-                    <ol class="flex flex-wrap items-center gap-2">
-                        <li>
-                            <a
-                                href="{{ route('home') }}"
-                                class="text-stone-500 transition hover:text-orange-700"
-                            >
-                                Главная
-                            </a>
-                        </li>
-
-                        <li class="text-stone-400" aria-hidden="true">/</li>
-
-                        <li class="font-medium text-orange-700" aria-current="page">
-                            Кабинет ученика
-                        </li>
-                    </ol>
-                </nav>
+                
+                <x-breadcrumbs current="Кабинет ученика" />
 
                 <div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <div>

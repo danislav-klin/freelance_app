@@ -102,24 +102,7 @@
             <div class="mx-auto max-w-7xl px-5 py-10 lg:px-8 lg:py-14">
 
                 {{-- Хлебные крошки --}}
-                <nav aria-label="Навигационная цепочка" class="text-sm">
-                    <ol class="flex flex-wrap items-center gap-2">
-                        <li>
-                            <a
-                                href="{{ route('home') }}"
-                                class="text-stone-500 transition hover:text-orange-700"
-                            >
-                                Главная
-                            </a>
-                        </li>
-
-                        <li class="text-stone-400" aria-hidden="true">/</li>
-
-                        <li class="font-medium text-orange-700" aria-current="page">
-                            Репетиторы
-                        </li>
-                    </ol>
-                </nav>
+                <x-breadcrumbs current="Репетиторы" />
 
                 <div class="mt-7 max-w-3xl">
                     <span class="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white px-4 py-2 text-xs font-bold uppercase tracking-widest text-orange-700">
