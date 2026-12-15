@@ -54,7 +54,7 @@
             {{-- Авторизованный пользователь --}}
             @auth('web')
                 @if (auth('web')->user()->role === 'user')
-                    <a href=""
+                    <a href="{{ route('student') }}"
                         class="rounded-xl px-3 py-2.5 text-sm font-semibold text-stone-700 transition hover:bg-orange-50 hover:text-orange-700">
                         Кабинет ученика
                     </a>
@@ -66,7 +66,7 @@
                 @endif
 
                 {{-- Имя ведёт к настройкам профиля --}}
-                <a href=""
+                <a href="{{ route('student') }}"
                     class="flex max-w-48 items-center gap-2 rounded-xl bg-orange-50 px-3 py-2 text-sm font-semibold text-orange-800 transition hover:bg-orange-100"
                     aria-label="Настройки профиля: {{ auth('web')->user()->name }}">
                     <span
@@ -155,7 +155,7 @@
                     {{-- Авторизованный пользователь --}}
                     @auth('web')
                         @if (auth('web')->user()->role === 'user')
-                            <a href=""
+                            <a href="{{ route('student') }}"
                                 class="block rounded-xl px-4 py-3 text-sm font-semibold text-stone-700 hover:bg-orange-50 hover:text-orange-800">
                                 Кабинет ученика
                             </a>
