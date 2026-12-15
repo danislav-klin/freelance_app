@@ -268,9 +268,7 @@
                                 Создать аккаунт
                             </button>
 
-                            <p class="text-center text-xs leading-5 text-stone-500">
-                                Форма пока демонстрационная и не отправляет данные.
-                            </p>
+                            
                         </form>
 
                         <div class="mt-7 border-t border-stone-100 pt-6 text-center">

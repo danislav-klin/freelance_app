@@ -15,3 +15,7 @@ Route::view('/login', 'auth.login')->name('login');
 Route::view('/register', 'auth.register')->name('register');
 
 Route::view('/catalog', 'pages.catalog')->name('catalog');
+
+Route::view('/student', 'students.dashboard')->name('student');
+
+Route::view('/tutor', 'tutors.dashboard')->name('tutor');
