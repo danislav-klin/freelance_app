@@ -10,11 +10,15 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 #[Fillable([
-    'name',
+    'first_name',
+    'middle_name',
+    'last_name',
     'email',
-    'username',
+    'login',
     'birth_date',
     'school_class',
+    'city',
+    'timezone',
     'role',
     'password',
 ])]
@@ -44,5 +48,10 @@ class User extends Authenticatable
     public function isTutor(): bool
     {
         return $this->role === 'tutor';
+    }
+
+    public function tutor()
+    {
+        return $this->hasOne(Tutor::class);
     }
 }

@@ -6,25 +6,34 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
 
-            $table->string('name', 100);
+            // ФИО для всех пользователей, в том числе для сертификатов.
+            $table->string('first_name', 100);
+            $table->string('last_name', 100);
+            $table->string('middle_name', 100)->nullable();
+
+            // Данные для входа.
+            $table->string('login', 30)->unique();
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
+            $table->string('password');
 
-            $table->string('username', 30)->unique();
-            $table->date('birth_date');
+            // Данные ученика.
+            $table->date('birth_date')->nullable();
             $table->string('school_class')->nullable();
 
-            $table->string('role')->default('student')->index();
+            // Местоположение и часовой пояс.
+            $table->string('city', 150)->nullable();
+            $table->string('region', 150)->nullable();
+            $table->string('timezone', 64)->nullable();
 
-            $table->string('password');
+            // Допустимые роли: student, tutor, moderator, admin.
+            $table->string('role', 20)->default('srudent')->index();
+
             $table->rememberToken();
             $table->timestamps();
         });
@@ -45,13 +54,10 @@ return new class extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('users');
-        Schema::dropIfExists('password_reset_tokens');
         Schema::dropIfExists('sessions');
+        Schema::dropIfExists('password_reset_tokens');
+        Schema::dropIfExists('users');
     }
 };

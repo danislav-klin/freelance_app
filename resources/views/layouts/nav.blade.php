@@ -68,15 +68,15 @@
                 {{-- Имя ведёт к настройкам профиля --}}
                 <a href="{{ route('student') }}"
                     class="flex max-w-48 items-center gap-2 rounded-xl bg-orange-50 px-3 py-2 text-sm font-semibold text-orange-800 transition hover:bg-orange-100"
-                    aria-label="Настройки профиля: {{ auth('web')->user()->name }}">
+                    aria-label="Настройки профиля: {{ auth('web')->user()->first_name }}">
                     <span
                         class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-orange-600 text-xs font-bold text-white"
                         aria-hidden="true">
-                        {{ mb_strtoupper(mb_substr(auth('web')->user()->name, 0, 1)) }}
+                        {{ mb_strtoupper(mb_substr(auth('web')->user()->first_name, 0, 1)) }}
                     </span>
 
                     <span class="truncate">
-                        {{ auth('web')->user()->name }}
+                        {{ auth('web')->user()->first_name }}
                     </span>
                 </a>
 

@@ -21,64 +21,44 @@ class AuthController extends Controller
     public function register(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'name' => [
-                'required',
-                'string',
-                'max:100',
-            ],
+            'first_name' => ['required', 'string', 'max:100'],
+            'middle_name' => ['nullable', 'string', 'max:100'],
+            'last_name' => ['required', 'string', 'max:100'],
 
-            'email' => [
-                'required',
-                'email',
-                'max:255',
-                'unique:users,email',
-            ],
-
-            'username' => [
+            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+            'login' => [
                 'required',
                 'string',
                 'min:3',
                 'max:30',
                 'regex:/^[A-Za-z0-9_.-]+$/',
-                'unique:users,username',
+                'unique:users,login',
             ],
 
-            'birth_date' => [
-                'required',
-                'date',
-                'before:today',
-            ],
+            'birth_date' => ['required', 'date', 'before:today'],
+            'school_class' => ['nullable', 'in:1,2,3,4,5,6,7,8,9,10,11,other'],
 
-            'school_class' => [
+            'city' => ['nullable', 'string', 'max:150'],
+            'timezone' => [
                 'nullable',
-                'in:1,2,3,4,5,6,7,8,9,10,11,other',
+                'in:Europe/Kaliningrad,Europe/Moscow,Europe/Samara,Asia/Yekaterinburg,Asia/Omsk,Asia/Krasnoyarsk,Asia/Irkutsk,Asia/Yakutsk,Asia/Vladivostok,Asia/Magadan,Asia/Kamchatka',
             ],
 
-            'password' => [
-                'required',
-                'confirmed',
-                Password::min(8),
-            ],
-
-            'legal_consent' => [
-                'accepted',
-            ],
-        ], [
-            'username.regex' => 'Логин может содержать латинские буквы, цифры, точку, дефис и подчёркивание.',
-            'legal_consent.accepted' => 'Необходимо принять условия обработки данных.',
+            'password' => ['required', 'confirmed', 'min:8'],
+            'legal_consent' => ['accepted'],
         ]);
 
         $user = User::create([
-            'name' => $validated['name'],
-            'email' => Str::lower($validated['email']),
-            'username' => Str::lower($validated['username']),
+            'first_name' => $validated['first_name'],
+            'middle_name' => $validated['middle_name'] ?? null,
+            'last_name' => $validated['last_name'],
+            'email' => mb_strtolower($validated['email']),
+            'login' => mb_strtolower($validated['login']),
             'birth_date' => $validated['birth_date'],
             'school_class' => $validated['school_class'] ?? null,
-
-            // Роль нельзя принимать из формы регистрации ученика.
+            'city' => $validated['city'] ?? null,
+            'timezone' => $validated['timezone'] ?? null,
             'role' => 'student',
-
-            // Модель сама захеширует пароль благодаря cast password => hashed.
             'password' => $validated['password'],
         ]);
 
@@ -117,7 +97,7 @@ class AuthController extends Controller
         ]);
 
         $key = Str::transliterate(
-            Str::lower($validated['login']).'|'.$request->ip()
+            Str::lower($validated['login']) . '|' . $request->ip()
         );
 
         if (RateLimiter::tooManyAttempts($key, 5)) {
@@ -134,7 +114,7 @@ class AuthController extends Controller
 
         $field = filter_var($login, FILTER_VALIDATE_EMAIL)
             ? 'email'
-            : 'username';
+            : 'login';
 
         $authenticated = Auth::attempt(
             [
