@@ -682,17 +682,20 @@
                         </h2>
 
                         <p class="mt-4 leading-7 text-stone-600">
-                            Создайте профиль, расскажите о своём опыте,
+                            Заполните анкету, расскажите о своём опыте,
                             укажите предметы и удобное расписание — ученики
                             смогут найти вас и записаться на занятие.
                         </p>
                     </div>
 
                     {{-- Заменить на ссылку регистрации репетитора --}}
-                    <span class="inline-flex items-center justify-center rounded-2xl bg-orange-600 px-6 py-4 text-sm font-semibold text-white">
-                        Стать репетитором
-                        <span class="ml-3" aria-hidden="true">↗</span>
-                    </span>
+                    <a href="{{ route('tutor.register') }}">
+                        <span class="inline-flex items-center justify-center rounded-2xl bg-orange-600 px-6 py-4 text-sm font-semibold text-white">
+                            Стать репетитором
+                            <span class="ml-3" aria-hidden="true">↗</span>
+                        </span>
+                    </a>
+                    
                 </div>
             </div>
         </section>

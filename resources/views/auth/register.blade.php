@@ -336,7 +336,16 @@
                                     class="font-semibold text-orange-700 transition hover:text-orange-800">
                                     Войти
                                 </a>
+
                             </p>
+                            <p class="text-sm text-stone-600 mt-2">
+                                
+                                <a href="{{ route('tutor.register') }}"
+                                class="font-semibold text-orange-700 hover:text-orange-800">
+                                заполнить анкету репетитора
+                            </a>
+                            </p>
+                            
                         </div>
 
                         {{-- Ссылки на документы --}}

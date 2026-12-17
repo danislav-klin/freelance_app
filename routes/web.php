@@ -1,14 +1,21 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\TutorCandidateController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'pages.home')->name('home');
-
+ 
 Route::view('/tutors', 'pages.tutors')->name('tutors');
 Route::view('/subjects', 'pages.subjects')->name('subjects');
 Route::view('/guide', 'pages.guide')->name('guide');
 Route::view('/catalog', 'pages.catalog')->name('catalog');
+Route::get('/register/tutor', [TutorCandidateController::class, 'create'])
+    ->name('tutor.register');
+
+Route::post('/register/tutor', [TutorCandidateController::class, 'store'])
+    ->name('tutor.candidates.store');
+
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])
