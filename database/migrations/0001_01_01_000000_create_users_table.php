@@ -31,6 +31,8 @@ return new class extends Migration
             $table->string('region', 150)->nullable();
             $table->string('timezone', 64)->nullable();
 
+            $table->string('avatar_path')->nullable();
+            $table->boolean('email_notifications')->default(true);
             // Допустимые роли: student, tutor, moderator, admin.
             $table->string('role', 20)->default('srudent')->index();
 

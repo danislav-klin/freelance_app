@@ -2,24 +2,27 @@
 
 @section('title', 'Настройки профиля')
 
+@section('description', 'Управление личными данными и настройками аккаунта.')
+
 @section('content')
+
     @include('layouts.nav')
 
-    <main class="min-h-screen bg-stone-50 px-5 py-10">
-        <div class="mx-auto max-w-4xl">
-            <x-breadcrumbs current="Настройки профиля" />
+    <main class="min-h-screen bg-stone-50">
 
-            <div class="mt-6 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-                <h1 class="text-2xl font-bold text-stone-900">
-                    Настройки профиля
-                </h1>
+        @include('layouts.personal_account')
 
-                <p class="mt-3 text-sm leading-6 text-stone-600">
-                    Здесь появится форма редактирования профиля.
-                </p>
+        <div class="mx-auto grid max-w-7xl items-start gap-6 px-5 py-8 lg:grid-cols-[250px_minmax(0,1fr)] lg:px-8 lg:py-10">
+
+            @include('layouts.side_navigation')
+
+            <div class="min-w-0">
+                @include('profile.partials.edit-form')
             </div>
+
         </div>
     </main>
 
     @include('layouts.footer')
+
 @endsection

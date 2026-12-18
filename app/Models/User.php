@@ -21,6 +21,8 @@ use Illuminate\Notifications\Notifiable;
     'timezone',
     'role',
     'password',
+    'avatar_path',
+    'email_notifications',
 ])]
 #[Hidden([
     'password',
